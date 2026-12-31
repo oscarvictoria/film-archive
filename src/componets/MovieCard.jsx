@@ -3,10 +3,18 @@ function MovieCard(props) {
     <div>
       <h2>
         {props.movie.title}{" "}
-        <button onClick={() => props.addMovie(props.movie)}>
-          {" "}
-          Add to Watchlist
-        </button>{" "}
+        {props.addMovie && (
+          <button onClick={() => props.addMovie(props.movie)}>
+            {" "}
+            Add to Watchlist
+          </button>
+        )}
+        {props.removeMovie && (
+          <button onClick={() => props.removeMovie(props.movie)}>
+            {" "}
+            Remove{" "}
+          </button>
+        )}
       </h2>
       <h3> {props.movie.rating}</h3>
       <h3>{props.movie.releaseDate}</h3>

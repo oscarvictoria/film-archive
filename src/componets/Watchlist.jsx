@@ -6,7 +6,13 @@ function Watchlist(props) {
       <h2> Watch list </h2>
       <h3> Movies saved: {props.watchList.length} </h3>
       {props.watchList.map((movie) => {
-        return <MovieCard movie={movie} key={movie.id} />;
+        return (
+          <MovieCard
+            movie={movie}
+            key={movie.id}
+            removeMovie={props.removeMovie}
+          />
+        );
       })}
     </div>
   );

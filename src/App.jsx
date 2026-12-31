@@ -8,7 +8,23 @@ function App() {
   const [watchList, setWatchList] = useState([]);
 
   function addMovie(movie) {
-    setWatchList((prev) => [...prev, movie]);
+    const isDuplicate = watchList.some((film) => {
+      return film.id === movie.id;
+    });
+
+    if (isDuplicate) {
+      return watchList;
+    } else {
+      setWatchList((prev) => [...prev, movie]);
+    }
+  }
+
+  function removeMovie(movie) {
+    setWatchList((prev) =>
+      prev.filter((film) => {
+        return film.id !== movie.id;
+      }),
+    );
   }
 
   const movies = [
@@ -37,7 +53,7 @@ function App() {
       <h1> FilmArchive </h1>
       <SearchBar />
       <Results movies={movies} addMovie={addMovie} />
-      <Watchlist watchList={watchList} />
+      <Watchlist watchList={watchList} removeMovie={removeMovie} />
     </div>
   );
 }
