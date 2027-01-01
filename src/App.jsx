@@ -5,6 +5,17 @@ import Results from "./componets/Results";
 import Watchlist from "./componets/Watchlist";
 
 function App() {
+  const [searchResults, setSearchResults] = useState([]);
+
+  function searchMovies(searchTerm) {
+    const filteredMovies = movies.filter((movie) => {
+      const capitalizedMovie = searchTerm.toLowerCase();
+      return movie.title.toLowerCase().includes(capitalizedMovie);
+    });
+
+    setSearchResults(filteredMovies);
+  }
+
   const [watchList, setWatchList] = useState([]);
 
   function addMovie(movie) {
@@ -51,8 +62,8 @@ function App() {
   return (
     <div>
       <h1> FilmArchive </h1>
-      <SearchBar />
-      <Results movies={movies} addMovie={addMovie} />
+      <SearchBar searchMovies={searchMovies} />
+      <Results movies={searchResults} addMovie={addMovie} />
       <Watchlist watchList={watchList} removeMovie={removeMovie} />
     </div>
   );
